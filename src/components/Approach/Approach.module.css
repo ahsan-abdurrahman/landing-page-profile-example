@@ -1,2 +1,237 @@
-﻿.root { position: relative; }
+﻿.section {
+  --approach-rule: rgba(38, 62, 89, 0.14);
+  --approach-muted: #475b73;
+  position: relative;
+  overflow: clip;
+  padding-block: var(--section-space);
+  background: var(--color-primary-light);
+  color: var(--color-text);
+}
 
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 48px;
+  align-items: start;
+}
+
+.intro {
+  min-width: 0;
+}
+
+.title {
+  margin-top: var(--space-2);
+}
+
+.lead {
+  max-width: 48ch;
+  margin-top: var(--space-3);
+  color: var(--approach-muted);
+}
+
+.note {
+  display: flex;
+  max-width: 52ch;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: var(--space-3);
+  color: var(--approach-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.noteIcon {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-primary);
+}
+
+.actions {
+  margin-top: var(--space-4);
+}
+
+.stages {
+  display: grid;
+  min-width: 0;
+  border-top: 1px solid var(--approach-rule);
+  border-bottom: 1px solid var(--approach-rule);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  padding-block: 28px;
+}
+
+.stage + .stage {
+  border-top: 1px solid var(--approach-rule);
+}
+
+.number {
+  display: block;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 3vw + 2.25rem, 4.75rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+  transition: color 300ms ease;
+}
+
+@supports (-webkit-text-stroke: 1px #000) {
+  .number {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-primary);
+  }
+}
+
+@media (hover: hover) {
+  .stage:hover .number {
+    color: var(--color-primary);
+  }
+}
+
+@media (forced-colors: active) {
+  .number {
+    color: CanvasText;
+    -webkit-text-stroke-width: 0;
+  }
+}
+
+.stageBody {
+  min-width: 0;
+}
+
+.stageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stageHeading {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 4px;
+}
+
+.stageTitle {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1vw + 1.25rem, 1.75rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.stageSubtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.stageSubtitle::before {
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  content: '';
+}
+
+.stageIcon {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--approach-rule);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--color-primary);
+}
+
+.stageDescription {
+  margin-top: 12px;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.stageDetail {
+  margin-top: 12px;
+  padding-left: 16px;
+  border-left: 2px solid var(--color-accent);
+  color: var(--approach-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+@media (min-width: 480px) {
+  .stageIcon {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 768px) {
+  .stage {
+    column-gap: 24px;
+    padding-block: 32px;
+  }
+
+  .stageDetail {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    column-gap: clamp(40px, 5vw, 80px);
+    row-gap: 0;
+  }
+
+  .stages {
+    border-top: 0;
+    border-bottom: 0;
+    border-left: 1px solid var(--approach-rule);
+    padding-left: clamp(32px, 4vw, 56px);
+  }
+
+  .stage {
+    column-gap: 24px;
+    padding-block: 40px;
+  }
+
+  .stage:first-child {
+    padding-top: 0;
+  }
+
+  .stage:last-child {
+    padding-bottom: 0;
+  }
+
+  .stageDescription {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 720px) {
+  .intro {
+    position: sticky;
+    top: calc(var(--header-height) + 32px);
+  }
+}
