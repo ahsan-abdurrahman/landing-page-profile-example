@@ -20,17 +20,6 @@ describe('Audience', () => {
     ).toBeInTheDocument()
   })
 
-  it('renders the eyebrow and lead copy', () => {
-    render(<Audience />)
-
-    expect(screen.getByText('Kebutuhan Anda')).toBeInTheDocument()
-    expect(
-      screen.getByText(
-        /tiga kebutuhan ini sering muncul saat keahlian sudah kuat, tetapi pesan belum tersampaikan dengan utuh\./i,
-      ),
-    ).toBeInTheDocument()
-  })
-
   it('renders three need cards with titles, descriptions, and focus lines', () => {
     render(<Audience />)
 
@@ -38,22 +27,23 @@ describe('Audience', () => {
 
     const cards = [
       {
-        title: 'Public Speaking',
+        title: 'Presentasi Direksi & Keynote',
         description:
-          'Membangun kepercayaan diri dan kemampuan menyampaikan gagasan di depan audiens.',
-        focus: 'Tampil tenang, terstruktur, dan mudah diingat.',
+          'Ide strategis Anda kuat, tetapi sering terpotong atau tidak langsung disetujui saat dipaparkan di hadapan board dan investor.',
+        focus: 'Struktur pesan tajam dan pembukaan yang mengunci perhatian.',
       },
       {
-        title: 'Leadership Influence',
+        title: 'Kepemimpinan & Town Hall',
         description:
-          'Meningkatkan kemampuan memimpin, memengaruhi, dan membangun kepercayaan tim.',
-        focus: 'Menyampaikan arah dan keputusan dengan jelas.',
+          'Memimpin perubahan besar atau menyampaikan keputusan sulit kepada tim tanpa memicu kebingungan maupun resistensi.',
+        focus: 'Arahan yang selaras agar tim bergerak searah.',
       },
       {
-        title: 'Business Communication',
+        title: 'Negosiasi & Pitching Bisnis',
         description:
-          'Menyampaikan ide, melakukan negosiasi, dan membangun hubungan profesional.',
-        focus: 'Membuka percakapan sulit dan menjaga hubungan baik.',
+          'Menghadapi klien besar, mitra strategis, atau diskusi anggaran ketika setiap kalimat menentukan nilai kesepakatan.',
+        focus:
+          'Argumen terukur dan kendali emosi saat ditekan.',
       },
     ]
 

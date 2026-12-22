@@ -2,7 +2,7 @@
 
 Landing page berbahasa Indonesia untuk konsultan pembicara dan leadership coach. Halaman memakai arah **Contemporary Professional Editorial** dari `docs/DESIGN.md`: dominasi biru, headline Oswald, body Inter, grid asimetris, dan satu jalur konversi menuju konsultasi (`#kontak`).
 
-Nama, foto, pengalaman, testimoni, logo klien, kontak, dan tautan sosial masih berupa placeholder bertanda kurung siku. Ganti semuanya dengan data nyata sebelum halaman dipublikasikan.
+Nama, kontak, dan metode sudah diisi. Foto masih ilustrasi stok, sedangkan pengalaman, kredensial, testimoni, dan logo klien masih berupa placeholder bertanda kurung siku. Ganti sisa placeholder dengan data nyata sebelum halaman dipublikasikan.
 
 ## Struktur halaman
 

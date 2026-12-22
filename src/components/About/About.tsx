@@ -1,4 +1,5 @@
 ﻿import { ArrowUpRight, Quote } from 'lucide-react'
+import heroSpeaker from '../../assets/images/hero-speaker.jpg'
 import styles from './About.module.css'
 
 const profileFacts = [
@@ -19,8 +20,6 @@ export function About() {
     >
       <div className={`container ${styles.grid}`}>
         <div className={styles.content}>
-          <p className="eyebrow">Tentang [NAMA PROFESIONAL]</p>
-
           <h2 id="tentang-title" className={`section-title ${styles.title}`}>
             Bukan sekadar belajar bicara.{' '}
             <span className={styles.titleAccent}>
@@ -63,19 +62,25 @@ export function About() {
 
         <div className={styles.visual}>
           <figure className={styles.panel}>
+            <img
+              className={styles.panelImage}
+              src={heroSpeaker}
+              alt="Ilustrasi pembicara profesional sedang berbicara di depan mikrofon"
+              width={1000}
+              height={1250}
+              loading="lazy"
+              decoding="async"
+            />
             <div className={styles.panelTop}>
               <span className={styles.panelIcon} aria-hidden="true">
                 <Quote size={24} strokeWidth={1.75} />
               </span>
-              <span className={styles.panelIndex} aria-hidden="true">
-                05
-              </span>
             </div>
 
             <figcaption className={styles.panelCaption}>
-              <span className={styles.panelTitle}>[FOTO PROFESIONAL]</span>
+              <span className={styles.panelTitle}>Raka Pratama</span>
               <span className={styles.panelNote}>
-                Ganti dengan foto asli [NAMA PROFESIONAL]
+                Executive Speaking &amp; Leadership Coach, Jakarta
               </span>
             </figcaption>
           </figure>

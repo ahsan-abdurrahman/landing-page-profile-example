@@ -15,29 +15,28 @@ describe('Hero', () => {
   it('points the primary CTA to the consultation section', () => {
     render(<Hero />)
 
-    const cta = screen.getByRole('link', { name: /jadwalkan konsultasi/i })
+    const cta = screen.getByRole('link', { name: /pesan sesi diagnosa gratis/i })
     expect(cta).toHaveAttribute('href', '#kontak')
   })
 
   it('points the secondary link to the approach section', () => {
     render(<Hero />)
 
-    const secondary = screen.getByRole('link', { name: /lihat pendekatan/i })
+    const secondary = screen.getByRole('link', { name: /lihat metode c\.l\.a\.r\.i\.t\.y\./i })
     expect(secondary).toHaveAttribute('href', '#pendekatan')
   })
 
-  it('keeps the honest stock photo disclosure in the caption', () => {
+  it('renders the honest stock photo caption', () => {
     render(<Hero />)
 
     expect(
-      screen.getByText(/foto ilustrasi stok \(pexels\/jitte davidson\)/i),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText(/bukan foto \[NAMA PROFESIONAL\]/i),
+      screen.getByText(
+        /foto ilustrasi stok \(pexels\/jitte davidson\), bukan foto raka pratama\./i,
+      ),
     ).toBeInTheDocument()
   })
 
-  it('describes the speaker illustration in the image alt text', () => {
+  it('describes the speaker in the image alt text', () => {
     render(<Hero />)
 
     const image = screen.getByRole('img', {

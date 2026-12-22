@@ -19,10 +19,6 @@
   min-width: 0;
 }
 
-.title {
-  margin-top: var(--space-2);
-}
-
 .lead {
   max-width: 48ch;
   margin-top: var(--space-3);

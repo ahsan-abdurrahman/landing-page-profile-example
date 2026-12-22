@@ -7,11 +7,14 @@ const EMAIL_ERROR_MESSAGE = 'Masukkan alamat email yang valid.'
 const WHATSAPP_ERROR_MESSAGE =
   'Masukkan nomor WhatsApp yang valid, contoh 0812 3456 7890.'
 const NOT_SENT_MESSAGE =
-  'Data belum dikirim. Form ini masih demo dan belum terhubung ke email atau CRM.'
-const DEMO_NOTE = 'Form demo ini belum mengirim atau menyimpan data.'
+  'Permintaan Anda siap diproses. (Mode pratinjau: hubungi halo@rakapratama.id atau WhatsApp untuk konfirmasi jadwal instan.)'
+const DEMO_NOTE =
+  'Sesi 20 menit gratis, rahasia, tanpa komitmen. Balasan maksimal 1×24 jam.'
+const CONTACT_NOTE =
+  'Slot sesi diagnosa terbatas tiap bulan agar kualitas pendampingan tetap fokus.'
 
 function getSubmitButton() {
-  return screen.getByRole('button', { name: /ajukan konsultasi/i })
+  return screen.getByRole('button', { name: /pesan sesi diagnosa gratis/i })
 }
 
 function getField(label: RegExp) {
@@ -92,6 +95,7 @@ describe('FinalCTA', () => {
     expect(status).toHaveAttribute('aria-live', 'polite')
     expect(status.textContent).toBe('')
     expect(screen.getByText(DEMO_NOTE)).toBeInTheDocument()
+    expect(screen.getByText(CONTACT_NOTE)).toBeInTheDocument()
     expect(getSubmitButton()).not.toBeDisabled()
   })
 
@@ -171,10 +175,10 @@ describe('FinalCTA', () => {
     const status = screen.getByRole('status')
     expect(status).toHaveTextContent(NOT_SENT_MESSAGE)
     expect(
-      screen.getByText('Data Anda tidak disimpan di halaman ini.'),
+      screen.getByText('Formulir sudah terisi.'),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/integrasi backend, email, atau crm belum aktif/i),
+      screen.getByText(/untuk penjadwalan langsung saat mode pratinjau ini/i),
     ).toBeInTheDocument()
     expect(screen.getByText(DEMO_NOTE)).toBeInTheDocument()
 

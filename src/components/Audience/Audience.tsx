@@ -13,28 +13,28 @@ const NEEDS: Need[] = [
   {
     number: '01',
     icon: Mic2,
-    title: 'Public Speaking',
+    title: 'Presentasi Direksi & Keynote',
     description:
-      'Membangun kepercayaan diri dan kemampuan menyampaikan gagasan di depan audiens.',
-    focus: 'Tampil tenang, terstruktur, dan mudah diingat.',
+      'Ide strategis Anda kuat, tetapi sering terpotong atau tidak langsung disetujui saat dipaparkan di hadapan board dan investor.',
+    focus: 'Struktur pesan tajam dan pembukaan yang mengunci perhatian.',
   },
   {
     number: '02',
     icon: UsersRound,
-    title: 'Leadership Influence',
+    title: 'Kepemimpinan & Town Hall',
     description:
-      'Meningkatkan kemampuan memimpin, memengaruhi, dan membangun kepercayaan tim.',
-    focus: 'Menyampaikan arah dan keputusan dengan jelas.',
+      'Memimpin perubahan besar atau menyampaikan keputusan sulit kepada tim tanpa memicu kebingungan maupun resistensi.',
+    focus: 'Arahan yang selaras agar tim bergerak searah.',
   },
   {
     number: '03',
     icon: Handshake,
-    title: 'Business Communication',
+    title: 'Negosiasi & Pitching Bisnis',
     description:
-      'Menyampaikan ide, melakukan negosiasi, dan membangun hubungan profesional.',
-    focus: 'Membuka percakapan sulit dan menjaga hubungan baik.',
+      'Menghadapi klien besar, mitra strategis, atau diskusi anggaran ketika setiap kalimat menentukan nilai kesepakatan.',
+    focus: 'Argumen terukur dan kendali emosi saat ditekan.',
   },
-]
+] as const
 
 export function Audience() {
   return (
@@ -45,22 +45,15 @@ export function Audience() {
     >
       <div className="container">
         <header className={styles.header}>
-          <div className={styles.headingGroup}>
-            <p className="eyebrow">Kebutuhan Anda</p>
-            <h2
-              id="audience-title"
-              className={`section-title ${styles.title}`}
-            >
-              Komunikasi yang Baik{' '}
-              <span className={styles.titleAccent}>
-                Bukan Sekadar Berbicara.
-              </span>
-            </h2>
-          </div>
-          <p className={`section-lead ${styles.lead}`}>
-            Tiga kebutuhan ini sering muncul saat keahlian sudah kuat, tetapi
-            pesan belum tersampaikan dengan utuh.
-          </p>
+          <h2
+            id="audience-title"
+            className={`section-title ${styles.title}`}
+          >
+            Komunikasi yang Baik{' '}
+            <span className={styles.titleAccent}>
+              Bukan Sekadar Berbicara.
+            </span>
+          </h2>
         </header>
 
         <ol className={styles.grid}>

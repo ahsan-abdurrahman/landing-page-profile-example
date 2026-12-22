@@ -22,6 +22,7 @@
   width: 420px;
   height: 420px;
   opacity: 0.5;
+  animation: drift 22s ease-in-out infinite alternate;
 }
 
 .ringsMedia {
@@ -30,6 +31,7 @@
   width: min(720px, 78vw);
   aspect-ratio: 1;
   opacity: 0.6;
+  animation: drift 26s ease-in-out infinite alternate-reverse;
 }
 
 .inner {
@@ -45,11 +47,40 @@
 .copy {
   min-width: 0;
   max-width: 640px;
-  animation: rise 480ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-.eyebrow {
-  margin-bottom: 24px;
+.root[data-reveal='pending'] .revealItem {
+  opacity: 0;
+}
+
+.root[data-reveal='active'] .revealItem {
+  animation: heroIn 720ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.root[data-reveal='active'] .titleLine:nth-of-type(1) {
+  animation-delay: 120ms;
+}
+
+.root[data-reveal='active'] .titleLine:nth-of-type(2) {
+  animation-delay: 200ms;
+}
+
+.root[data-reveal='active'] .lead {
+  animation-delay: 300ms;
+}
+
+.root[data-reveal='active'] .actions {
+  animation-delay: 380ms;
+}
+
+.root[data-reveal='active'] .meta {
+  animation-delay: 460ms;
+}
+
+.root[data-reveal='active'] .media {
+  animation-name: heroMediaIn;
+  animation-duration: 820ms;
+  animation-delay: 60ms;
 }
 
 .title {
@@ -118,7 +149,6 @@
 .media {
   min-width: 0;
   max-width: 460px;
-  animation: rise 520ms cubic-bezier(0.22, 0.61, 0.36, 1) 80ms both;
 }
 
 .figure {
@@ -156,15 +186,39 @@
   line-height: 1.6;
 }
 
-@keyframes rise {
+@keyframes heroIn {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(22px);
+    filter: blur(6px);
   }
 
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroMediaIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(16px, 12px, 0) scale(1.03);
   }
 }
 
@@ -194,5 +248,18 @@
     bottom: -120px;
     width: 440px;
     opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-reveal='pending'] .revealItem,
+  .root[data-reveal='active'] .revealItem {
+    opacity: 1;
+    animation: none;
+  }
+
+  .ringsCorner,
+  .ringsMedia {
+    animation: none;
   }
 }

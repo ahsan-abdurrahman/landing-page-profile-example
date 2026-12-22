@@ -47,12 +47,7 @@
   min-width: 0;
 }
 
-.root .eyebrow {
-  color: var(--color-primary-light);
-}
-
 .title {
-  margin-top: var(--space-3);
   color: var(--color-on-dark);
 }
 

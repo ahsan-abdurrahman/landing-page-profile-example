@@ -19,16 +19,17 @@ const MESSAGES = {
   whatsappInvalid:
     'Masukkan nomor WhatsApp yang valid, contoh 0812 3456 7890.',
   notSent:
-    'Data belum dikirim. Form ini masih demo dan belum terhubung ke email atau CRM.',
-  demoNote: 'Form demo ini belum mengirim atau menyimpan data.',
+    'Permintaan Anda siap diproses. (Mode pratinjau: hubungi halo@rakapratama.id atau WhatsApp untuk konfirmasi jadwal instan.)',
+  demoNote:
+    'Sesi 20 menit gratis, rahasia, tanpa komitmen. Balasan maksimal 1×24 jam.',
 } as const
 
 const PROCESS_STEPS = [
-  { number: '01', text: 'Ceritakan situasi dan tujuan Anda.' },
-  { number: '02', text: 'Kita petakan kebutuhan lewat percakapan awal.' },
+  { number: '01', text: 'Isi formulir singkat tentang rapat atau tantangan komunikasi Anda.' },
+  { number: '02', text: 'Ikuti Sesi Diagnosa Gratis 20 menit via Zoom (100% rahasia).' },
   {
     number: '03',
-    text: 'Anda mendapat gambaran langkah pendampingan yang relevan.',
+    text: 'Bawa pulang 3 rekomendasi konkret yang bisa langsung Anda praktikkan.',
   },
 ] as const
 
@@ -91,20 +92,13 @@ export function FinalCTA() {
     }
     setErrors(nextErrors)
 
-    if (nameMissing && emailInvalid) {
-      setStatus({ tone: 'error', message: MESSAGES.empty })
-      return
-    }
-    if (nameMissing) {
-      setStatus({ tone: 'error', message: MESSAGES.nameRequired })
-      return
-    }
-    if (emailInvalid) {
-      setStatus({ tone: 'error', message: MESSAGES.emailInvalid })
-      return
-    }
-    if (whatsappInvalid) {
-      setStatus({ tone: 'error', message: MESSAGES.whatsappInvalid })
+    const firstError =
+      nextErrors.name && nextErrors.email
+        ? MESSAGES.empty
+        : nextErrors.name ?? nextErrors.email ?? nextErrors.whatsapp
+
+    if (firstError) {
+      setStatus({ tone: 'error', message: firstError })
       return
     }
 
@@ -119,9 +113,6 @@ export function FinalCTA() {
     >
       <div className={joinClasses(styles.inner, 'container')}>
         <div className={styles.copy}>
-          <p className={joinClasses(styles.eyebrow, 'eyebrow')}>
-            Mulai Percakapan
-          </p>
           <h2
             id="kontak-title"
             className={joinClasses(styles.title, 'section-title')}
@@ -143,7 +134,7 @@ export function FinalCTA() {
           </ol>
 
           <div className={styles.contact}>
-            <p className={styles.contactLabel}>Kontak alternatif</p>
+            <p className={styles.contactLabel}>Kontak langsung</p>
             <ul className={styles.contactList}>
               <li className={styles.contactItem}>
                 <span className={styles.contactIcon} aria-hidden="true">
@@ -151,7 +142,7 @@ export function FinalCTA() {
                 </span>
                 <span className={styles.contactText}>
                   <span className={styles.contactKind}>Email</span>
-                  <span className={styles.contactValue}>[EMAIL KONTAK]</span>
+                  <span className={styles.contactValue}>halo@rakapratama.id</span>
                 </span>
               </li>
               <li className={styles.contactItem}>
@@ -161,14 +152,14 @@ export function FinalCTA() {
                 <span className={styles.contactText}>
                   <span className={styles.contactKind}>WhatsApp</span>
                   <span className={styles.contactValue}>
-                    [NOMOR WHATSAPP]
+                    +62 812-8490-2177
                   </span>
                 </span>
               </li>
             </ul>
             <p className={styles.contactNote}>
-              Kedua kontak di atas masih placeholder dan perlu diisi sebelum
-              halaman tayang.
+              Slot sesi diagnosa terbatas tiap bulan agar kualitas
+              pendampingan tetap fokus.
             </p>
           </div>
         </div>
@@ -196,7 +187,7 @@ export function FinalCTA() {
                 id="kontak-name"
                 className={joinClasses(
                   styles.control,
-                  Boolean(errors.name) && styles.controlInvalid,
+                  errors.name && styles.controlInvalid,
                 )}
                 type="text"
                 name="name"
@@ -229,7 +220,7 @@ export function FinalCTA() {
                 id="kontak-email"
                 className={joinClasses(
                   styles.control,
-                  Boolean(errors.email) && styles.controlInvalid,
+                  errors.email && styles.controlInvalid,
                 )}
                 type="email"
                 name="email"
@@ -264,7 +255,7 @@ export function FinalCTA() {
                 id="kontak-whatsapp"
                 className={joinClasses(
                   styles.control,
-                  Boolean(errors.whatsapp) && styles.controlInvalid,
+                  errors.whatsapp && styles.controlInvalid,
                 )}
                 type="tel"
                 name="whatsapp"
@@ -337,7 +328,7 @@ export function FinalCTA() {
               fullWidth
               withArrow
             >
-              Ajukan Konsultasi
+              Pesan Sesi Diagnosa Gratis
             </Button>
 
             <p className={styles.demoNote}>
@@ -373,11 +364,12 @@ export function FinalCTA() {
                 />
                 <div className={styles.infoPanelBody}>
                   <p className={styles.infoPanelTitle}>
-                    Data Anda tidak disimpan di halaman ini.
+                    Formulir sudah terisi.
                   </p>
                   <p className={styles.infoPanelText}>
-                    Integrasi backend, email, atau CRM belum aktif. Tidak ada
-                    data yang dikirim atau disimpan saat Anda menekan tombol.
+                    Untuk penjadwalan langsung saat mode pratinjau ini, silakan
+                    kirim pesan ke <strong>halo@rakapratama.id</strong> atau
+                    WhatsApp <strong>+62 812-8490-2177</strong>.
                   </p>
                 </div>
               </div>

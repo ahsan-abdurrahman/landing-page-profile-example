@@ -1,4 +1,4 @@
-# [DESIGN.md](http://DESIGN.md) — Professional Speaking & Leadership Landing Page
+# [DESIGN.md](http://DESIGN.md)   Professional Speaking & Leadership Landing Page
 
 ## 1. Design Direction
 
@@ -133,7 +133,7 @@ Gunakan border radius secara moderat (6–12px). Hindari desain yang terlalu rou
 
 ## 5. Page Structure
 
-### Section 1 — Navigation
+### Section 1   Navigation
 
 Layout:
 
@@ -155,7 +155,7 @@ Behavior:
 - Background putih ketika halaman di-scroll.
 - Mobile menggunakan compact navigation.
 
-### Section 2 — Hero
+### Section 2   Hero
 
 **Purpose:** Menyampaikan value proposition dalam beberapa detik pertama.
 
@@ -176,7 +176,7 @@ Content:
 
 Hero harus memiliki satu pesan utama dan satu jalur tindakan yang jelas.
 
-### Section 3 — Problem / Audience
+### Section 3   Problem / Audience
 
 **Purpose:** Membuat pengunjung merasa bahwa layanan ini relevan dengan kebutuhan mereka.
 
@@ -194,7 +194,7 @@ Menyampaikan ide, melakukan negosiasi, dan membangun hubungan profesional.
 
 Gunakan layout tiga kolom pada desktop dan stacked cards pada mobile.
 
-### Section 4 — Approach / Solution
+### Section 4   Approach / Solution
 
 **Purpose:** Menjelaskan pendekatan coaching dan membedakan layanan dari sekadar pelatihan berbicara.
 
@@ -214,7 +214,7 @@ Gunakan visual sederhana, nomor tahapan, dan typography yang kuat.
 
 Catatan: Tahapan ini merupakan rancangan konten awal dan harus dikonfirmasi dengan pemilik layanan.
 
-### Section 5 — About / Personal Branding
+### Section 5   About / Personal Branding
 
 **Purpose:** Membangun kepercayaan terhadap profesional yang menawarkan layanan.
 
@@ -229,7 +229,7 @@ Jangan membuat pengalaman, gelar, sertifikasi, atau pencapaian fiktif.
 
 Gunakan `[NAMA PROFESIONAL]`, `[BIOGRAFI]`, dan `[PENGALAMAN]` sebagai placeholder.
 
-### Section 6 — Social Proof
+### Section 6   Social Proof
 
 **Purpose:** Mengurangi keraguan sebelum pengunjung melakukan konsultasi.
 
@@ -247,7 +247,7 @@ Contoh:
 
 Jangan menampilkan angka, logo, atau testimonial fiktif seolah-olah nyata.
 
-### Section 7 — Consultation CTA / Form
+### Section 7   Consultation CTA / Form
 
 **Purpose:** Mengubah pengunjung menjadi calon klien.
 
@@ -277,7 +277,7 @@ Behavior:
 - Jangan mengklaim formulir terkirim jika backend belum tersedia.
 - Integrasi pengiriman formulir harus dikonfigurasi secara nyata.
 
-### Section 8 — Footer
+### Section 8   Footer
 
 Content:
 

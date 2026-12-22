@@ -2,23 +2,17 @@
 import workshop from '../../assets/images/workshop.jpg'
 import styles from './SocialProof.module.css'
 
-const logoPlaceholders = ['[LOGO KLIEN 1]', '[LOGO KLIEN 2]', '[LOGO KLIEN 3]']
+const clientLogos = ['[LOGO KLIEN 1]', '[LOGO KLIEN 2]', '[LOGO KLIEN 3]'] as const
 
 export function SocialProof() {
   return (
     <section id="bukti" className={styles.root} aria-labelledby="bukti-title">
       <div className={`container ${styles.inner}`}>
         <header className={styles.header}>
-          <div className={styles.headerCopy}>
-            <p className="eyebrow">Bukti &amp; Kepercayaan</p>
-            <h2 id="bukti-title" className={`section-title ${styles.title}`}>
-              Kepercayaan Tumbuh dari Bukti,{' '}
-              <span className={styles.titleAccent}>Bukan Sekadar Klaim.</span>
-            </h2>
-          </div>
-          <p className={`section-lead ${styles.lead}`}>
-            Bagian ini disiapkan untuk menampilkan pengalaman nyata bersama klien. Selama data belum tersedia, semua bukti ditandai sebagai placeholder.
-          </p>
+          <h2 id="bukti-title" className={`section-title ${styles.title}`}>
+            Kepercayaan Tumbuh dari Bukti,{' '}
+            <span className={styles.titleAccent}>Bukan Sekadar Klaim.</span>
+          </h2>
         </header>
 
         <div className={styles.grid}>
@@ -35,7 +29,8 @@ export function SocialProof() {
               />
             </div>
             <figcaption className={styles.caption}>
-              Foto ilustrasi stok (Pexels/Pavel Danilyuk). Bukan dokumentasi klien atau kegiatan [NAMA PROFESIONAL].
+              Foto ilustrasi stok (Pexels/Pavel Danilyuk). Bukan dokumentasi
+              klien atau kegiatan Raka Pratama.
             </figcaption>
           </figure>
 
@@ -55,14 +50,16 @@ export function SocialProof() {
               </blockquote>
               <figcaption className={styles.attribution}>
                 <span className={styles.clientName}>[NAMA KLIEN]</span>
-                <span className={styles.clientRole}>[JABATAN, PERUSAHAAN]</span>
+                <span className={styles.clientRole}>
+                  [JABATAN, PERUSAHAAN]
+                </span>
               </figcaption>
             </figure>
 
             <div className={styles.logos}>
               <h3 className={styles.logosTitle}>Klien yang telah bekerja sama</h3>
-              <ul className={styles.logoGrid} aria-label="Placeholder logo klien">
-                {logoPlaceholders.map((label) => (
+              <ul className={styles.logoGrid} aria-label="Logo klien">
+                {clientLogos.map((label) => (
                   <li key={label} className={styles.logoBox}>
                     {label}
                   </li>

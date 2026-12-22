@@ -18,12 +18,15 @@ describe('About', () => {
       }),
     ).toBeInTheDocument()
 
-    expect(screen.getByText('[FOTO PROFESIONAL]')).toBeInTheDocument()
+    expect(screen.getByText('Raka Pratama')).toBeInTheDocument()
     expect(
-      screen.getByText(/ganti dengan foto asli \[nama profesional\]/i),
+      screen.getByText(/executive speaking & leadership coach, jakarta/i),
     ).toBeInTheDocument()
-    expect(screen.getByText(/\[BIOGRAFI:/)).toBeInTheDocument()
-    expect(screen.getByText(/tentang \[nama profesional\]/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        '[BIOGRAFI: Tulis 2-3 kalimat tentang latar belakang, keahlian, dan alasan Anda mendampingi pemimpin serta profesional.]',
+      ),
+    ).toBeInTheDocument()
   })
 
   it('renders the coaching philosophy and honest profile facts', () => {

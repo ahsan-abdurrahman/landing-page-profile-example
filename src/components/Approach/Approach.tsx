@@ -15,35 +15,35 @@ type Stage = {
 const STAGES: Stage[] = [
   {
     number: '01',
-    title: 'Understand',
-    subtitle: 'Memahami',
+    title: 'Audit & Diagnostik',
+    subtitle: 'Minggu 1',
     description:
-      'Memahami kebutuhan, tantangan, dan tujuan komunikasi individu.',
+      'Membedah rekaman presentasi asli Anda untuk menemukan titik blind-spot suara, tempo, dan struktur pesan.',
     detail:
-      'Percakapan awal memetakan situasi nyata, audiens, dan hasil yang Anda inginkan.',
+      'Berbeda dari kursus umum yang hanya memberi teori, Anda langsung menerima peta kekuatan dan 3 perbaikan prioritas.',
     icon: Compass,
   },
   {
     number: '02',
-    title: 'Develop',
-    subtitle: 'Mengembangkan',
+    title: 'Simulasi Kasus Nyata',
+    subtitle: 'Minggu 2–6',
     description:
-      'Mengembangkan kemampuan komunikasi berdasarkan kebutuhan nyata.',
+      'Latihan 1:1 langsung menggunakan materi rapat direksi, keynote, atau pitching yang benar-benar akan Anda hadapi.',
     detail:
-      'Latihan dirancang sesuai peran, gaya bicara, dan tantangan yang sedang dihadapi.',
+      'Setiap sesi mencakup simulasi tanya-jawab sulit, penajaman alur argumen, dan kontrol bahasa tubuh yang terasa alami.',
     icon: Layers,
   },
   {
     number: '03',
-    title: 'Apply',
-    subtitle: 'Menerapkan',
+    title: 'Eksekusi & Evaluasi',
+    subtitle: 'Minggu 7–8',
     description:
-      'Menerapkan kemampuan melalui praktik dan evaluasi.',
+      'Review langsung pasca-presentasi nyata untuk mengunci kebiasaan baru di bawah tekanan.',
     detail:
-      'Anda mencoba, menerima umpan balik, lalu memperbaiki cara penyampaian sampai terasa alami.',
+      'Anda mendapatkan panduan ringkas yang bisa dipakai ulang setiap kali menghadapi panggung atau keputusan besar berikutnya.',
     icon: RefreshCw,
   },
-]
+] as const
 
 export function Approach() {
   return (
@@ -54,14 +54,13 @@ export function Approach() {
     >
       <div className={`container ${styles.inner}`}>
         <div className={styles.intro}>
-          <p className="eyebrow">Pendekatan</p>
           <h2 id="pendekatan-title" className={`section-title ${styles.title}`}>
-            Setiap Pemimpin Memiliki Tantangan Komunikasi yang Berbeda.
+            Dirancang untuk Jadwal Padat dan Situasi Berisiko Tinggi.
           </h2>
           <p className={`section-lead ${styles.lead}`}>
-            Karena itu, coaching tidak dimulai dari modul yang sama untuk semua
-            orang. Kita mulai dari kebutuhan Anda, lalu membangun latihan yang
-            relevan.
+            Setiap sesi dibangun dari materi nyata yang sedang Anda kerjakan,
+            bukan ceramah satu arah, agar hasilnya langsung terasa di rapat
+            berikutnya.
           </p>
           <p className={styles.note}>
             <Info
@@ -71,13 +70,13 @@ export function Approach() {
               aria-hidden="true"
             />
             <span>
-              Tahapan ini adalah rancangan konten awal dan perlu dikonfirmasi
-              dengan pemilik layanan.
+              Tersedia dalam format 1:1 Privat (Online/Jakarta) dan In-House
+              Executive Workshop. Kami menjaga kerahasiaan seluruh materi klien.
             </span>
           </p>
           <div className={styles.actions}>
             <ButtonLink href="#kontak" variant="primary" withArrow>
-              Diskusikan kebutuhan Anda
+              Pesan Sesi Diagnosa Gratis
             </ButtonLink>
           </div>
         </div>

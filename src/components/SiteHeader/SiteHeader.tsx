@@ -52,9 +52,9 @@ export function SiteHeader() {
             <MessageSquareQuote size={20} strokeWidth={2} />
           </span>
           <span className={styles.brandText}>
-            <span className={styles.brandName}>[NAMA PROFESIONAL]</span>
+            <span className={styles.brandName}>Raka Pratama</span>
             <span className={styles.brandRole}>
-              SPEAKER &amp; LEADERSHIP COACH
+              Executive Speaking &amp; Leadership Coach
             </span>
           </span>
         </a>

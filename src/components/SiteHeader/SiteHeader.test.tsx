@@ -6,10 +6,10 @@ describe('SiteHeader', () => {
   it('renders the brand and desktop navigation with valid targets', () => {
     render(<SiteHeader />)
 
-    const brand = screen.getByRole('link', { name: /\[NAMA PROFESIONAL\]/i })
+    const brand = screen.getByRole('link', { name: /raka pratama/i })
     expect(brand).toHaveAttribute('href', '#awal')
     expect(
-      within(brand).getByText('SPEAKER & LEADERSHIP COACH'),
+      within(brand).getByText('Executive Speaking & Leadership Coach'),
     ).toBeInTheDocument()
 
     const desktopNav = screen.getByRole('navigation', {

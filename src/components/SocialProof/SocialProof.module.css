@@ -10,18 +10,9 @@
   gap: clamp(32px, 5vw, 64px);
 }
 
-/* Header: heading left, honest lead right on desktop. */
 .header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2);
-  min-width: 0;
-}
-
-.headerCopy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -31,11 +22,6 @@
 
 .titleAccent {
   color: var(--color-primary);
-}
-
-.lead {
-  max-width: 48ch;
-  color: var(--color-text-muted-strong);
 }
 
 /* Main proof grid: photo left, testimonial card right on desktop. */
@@ -212,12 +198,6 @@
 
 /* Tablet: keep one column, widen the photo so it reads as a band. */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .header {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: var(--space-4);
-    align-items: end;
-  }
-
   .photoFrame {
     aspect-ratio: 16 / 9;
   }
@@ -229,16 +209,6 @@
 
 /* Desktop: asymmetric two-column proof layout. */
 @media (min-width: 1024px) {
-  .header {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: var(--space-6);
-    align-items: end;
-  }
-
-  .lead {
-    justify-self: end;
-  }
-
   .grid {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: var(--space-6);

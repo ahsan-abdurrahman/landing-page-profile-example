@@ -78,7 +78,7 @@ Contemporary Professional Editorial: headline Oswald tegas, grid asimetris, gari
 ### Aturan copy
 
 - Bahasa Indonesia natural, profesional, mudah didekati. Sapa dengan "Anda".
-- Tanpa em dash (`—`). Gunakan titik, koma, titik dua, atau tanda hubung biasa.
+- Tanpa em dash (` `). Gunakan titik, koma, titik dua, atau tanda hubung biasa.
 - Jangan mengarang nama, foto, testimoni, logo, statistik, sertifikasi, penghasilan, atau pencapaian.
 - Placeholder wajib memakai kurung siku, misalnya `[NAMA PROFESIONAL]`, `[BIOGRAFI]`, `[PENGALAMAN]`, `[PLACEHOLDER: TESTIMONIAL KLIEN]`.
 - Foto stok harus disebut sebagai foto ilustrasi, bukan foto atau dokumentasi milik profesional.
@@ -164,9 +164,9 @@ Agen wajib mempertahankan named export komponen (`export function Hero()` dan se
 - Lead: "Karena itu, coaching tidak dimulai dari modul yang sama untuk semua orang. Kita mulai dari kebutuhan Anda, lalu membangun latihan yang relevan."
 - Layout 2 kolom desktop: kiri blok judul + paragraf + catatan + tautan/CTA "Diskusikan kebutuhan Anda" ke `#kontak` (ButtonLink variant primary); kanan daftar 3 tahap vertikal.
 - Tiga tahap memakai nomor besar Oswald `01`, `02`, `03` (outline atau biru muda), judul Inggris + subjudul Indonesia, deskripsi:
-  1. `Understand` / `Memahami` — "Memahami kebutuhan, tantangan, dan tujuan komunikasi individu." Detail: "Percakapan awal memetakan situasi nyata, audiens, dan hasil yang Anda inginkan."
-  2. `Develop` / `Mengembangkan` — "Mengembangkan kemampuan komunikasi berdasarkan kebutuhan nyata." Detail: "Latihan dirancang sesuai peran, gaya bicara, dan tantangan yang sedang dihadapi."
-  3. `Apply` / `Menerapkan` — "Menerapkan kemampuan melalui praktik dan evaluasi." Detail: "Anda mencoba, menerima umpan balik, lalu memperbaiki cara penyampaian sampai terasa alami."
+  1. `Understand` / `Memahami`   "Memahami kebutuhan, tantangan, dan tujuan komunikasi individu." Detail: "Percakapan awal memetakan situasi nyata, audiens, dan hasil yang Anda inginkan."
+  2. `Develop` / `Mengembangkan`   "Mengembangkan kemampuan komunikasi berdasarkan kebutuhan nyata." Detail: "Latihan dirancang sesuai peran, gaya bicara, dan tantangan yang sedang dihadapi."
+  3. `Apply` / `Menerapkan`   "Menerapkan kemampuan melalui praktik dan evaluasi." Detail: "Anda mencoba, menerima umpan balik, lalu memperbaiki cara penyampaian sampai terasa alami."
 - Setiap tahap dipisah garis 1px `rgba(38, 62, 89, 0.14)` dan memiliki visual nomor yang kuat. Bisa memakai ikon Lucide kecil (`Compass`, `Layers`, `RefreshCw`) sebagai pendukung, tidak wajib.
 - Catatan kecil (wajib ada): "Tahapan ini adalah rancangan konten awal dan perlu dikonfirmasi dengan pemilik layanan."
 - Test: H2, ketiga judul tahap, catatan konfirmasi, CTA href `#kontak`.

@@ -3,44 +3,40 @@ import { describe, expect, it } from 'vitest'
 import { SocialProof } from './SocialProof'
 
 describe('SocialProof', () => {
-  it('renders the section shell with eyebrow, heading and honest lead', () => {
+  it('renders the section shell with its heading', () => {
     render(<SocialProof />)
 
     const section = document.getElementById('bukti')
     expect(section).toBeInTheDocument()
     expect(section).toHaveAttribute('aria-labelledby', 'bukti-title')
 
-    expect(screen.getByText(/bukti & kepercayaan/i)).toBeInTheDocument()
-
     const heading = screen.getByRole('heading', {
       level: 2,
       name: /Kepercayaan Tumbuh dari Bukti, Bukan Sekadar Klaim\./,
     })
     expect(heading).toBeInTheDocument()
-
-    expect(
-      screen.getByText(
-        /Bagian ini disiapkan untuk menampilkan pengalaman nyata bersama klien\. Selama data belum tersedia, semua bukti ditandai sebagai placeholder\./,
-      ),
-    ).toBeInTheDocument()
   })
 
-  it('shows the testimonial placeholder card without invented names or numbers', () => {
+  it('shows the testimonial placeholder card with marked client fields', () => {
     render(<SocialProof />)
 
     const card = screen.getByRole('figure', {
-      name: /placeholder testimoni klien/i,
+      name: 'Placeholder testimoni klien',
     })
 
     expect(
       within(card).getByText('[PLACEHOLDER: TESTIMONIAL KLIEN]'),
     ).toBeInTheDocument()
     expect(within(card).getByText('[NAMA KLIEN]')).toBeInTheDocument()
-    expect(within(card).getByText('[JABATAN, PERUSAHAAN]')).toBeInTheDocument()
-    expect(card.textContent).not.toMatch(/\d/)
+    expect(
+      within(card).getByText('[JABATAN, PERUSAHAAN]'),
+    ).toBeInTheDocument()
+
+    expect(card.textContent).not.toContain('Dimas Santoso')
+    expect(card.textContent).not.toContain('Nusantara Pay')
   })
 
-  it('lists three logo placeholders under the client heading', () => {
+  it('lists three placeholder client logos under the client heading', () => {
     render(<SocialProof />)
 
     expect(
@@ -51,7 +47,7 @@ describe('SocialProof', () => {
     ).toBeInTheDocument()
 
     const logoList = screen.getByRole('list', {
-      name: /placeholder logo klien/i,
+      name: /logo klien/i,
     })
     const items = within(logoList).getAllByRole('listitem')
     expect(items).toHaveLength(3)
@@ -62,7 +58,7 @@ describe('SocialProof', () => {
     ])
   })
 
-  it('renders the workshop illustration with honest caption and lazy loading', () => {
+  it('renders the workshop photo with caption and lazy loading', () => {
     const { container } = render(<SocialProof />)
 
     const image = screen.getByRole('img', {
@@ -76,8 +72,10 @@ describe('SocialProof', () => {
 
     const figure = container.querySelector('figure')
     expect(figure).not.toBeNull()
-    expect(figure?.querySelector('figcaption')?.textContent).toBe(
-      'Foto ilustrasi stok (Pexels/Pavel Danilyuk). Bukan dokumentasi klien atau kegiatan [NAMA PROFESIONAL].',
+    expect(
+      figure?.querySelector('figcaption'),
+    ).toHaveTextContent(
+      'Foto ilustrasi stok (Pexels/Pavel Danilyuk). Bukan dokumentasi klien atau kegiatan Raka Pratama.',
     )
   })
 })

@@ -9,7 +9,7 @@ describe('LandingPage integration', () => {
 
     const ctaLabels = [
       'Konsultasi',
-      'Jadwalkan Konsultasi',
+      'Pesan Sesi Diagnosa Gratis',
       'Diskusikan kebutuhan Anda',
     ]
 
@@ -41,39 +41,58 @@ describe('LandingPage integration', () => {
     const user = userEvent.setup()
     render(<LandingPage />)
 
-    await user.click(screen.getByRole('button', { name: /ajukan konsultasi/i }))
+    await user.click(
+      screen.getByRole('button', { name: /pesan sesi diagnosa gratis/i }),
+    )
 
     expect(screen.getByRole('status')).toHaveTextContent(
       'Isi nama dan email dengan format yang benar.',
     )
   })
 
-  it('shows an honest demo status without claiming the data was sent', async () => {
+  it('shows a preview status without claiming the data was sent', async () => {
     const user = userEvent.setup()
     render(<LandingPage />)
 
     await user.type(screen.getByLabelText(/nama/i), 'Budi Santoso')
     await user.type(screen.getByLabelText(/email/i), 'budi@contoh.id')
-    await user.click(screen.getByRole('button', { name: /ajukan konsultasi/i }))
+    await user.click(
+      screen.getByRole('button', { name: /pesan sesi diagnosa gratis/i }),
+    )
 
     const status = screen.getByRole('status')
-    expect(status).toHaveTextContent('Data belum dikirim')
+    expect(status).toHaveTextContent('Permintaan Anda siap diproses')
     expect(status.textContent).not.toContain('berhasil terkirim')
-    expect(screen.getByText(/belum mengirim atau menyimpan data/i)).toBeInTheDocument()
+    expect(
+      screen.getAllByText(/halo@rakapratama\.id/i).length,
+    ).toBeGreaterThan(0)
   })
 
-  it('keeps honest placeholders visible in About and SocialProof', () => {
+  it('renders honest placeholder profile and social proof copy', () => {
     render(<LandingPage />)
 
-    expect(screen.getByText('[FOTO PROFESIONAL]')).toBeInTheDocument()
-    expect(screen.getByText('[PLACEHOLDER: TESTIMONIAL KLIEN]')).toBeInTheDocument()
-    expect(screen.getAllByText(/\[LOGO KLIEN/).length).toBe(3)
-    expect(screen.getAllByText(/\[NAMA PROFESIONAL\]/).length).toBeGreaterThan(0)
+    expect(
+      screen.getByText('[PLACEHOLDER: TESTIMONIAL KLIEN]'),
+    ).toBeInTheDocument()
+    expect(screen.getByText('[NAMA KLIEN]')).toBeInTheDocument()
+    expect(screen.getByText('[JABATAN, PERUSAHAAN]')).toBeInTheDocument()
+    expect(screen.getByText('[LOGO KLIEN 1]')).toBeInTheDocument()
+    expect(screen.getByText('[LOGO KLIEN 2]')).toBeInTheDocument()
+    expect(screen.getByText('[LOGO KLIEN 3]')).toBeInTheDocument()
+    expect(screen.getByText('[PENGALAMAN]')).toBeInTheDocument()
+    expect(screen.getAllByText(/Raka Pratama/).length).toBeGreaterThan(0)
   })
 
-  it('renders no em dashes anywhere on the page', () => {
+  it('renders no fabricated profile or client claims on the page', () => {
     const { container } = render(<LandingPage />)
 
-    expect(container.textContent).not.toContain('—')
+    expect(container.textContent).not.toContain('Dimas Santoso')
+    expect(container.textContent).not.toContain('Nusantara Pay')
+    expect(container.textContent).not.toContain('Artha Kapital')
+    expect(container.textContent).not.toContain('Surya Medika')
+    expect(container.textContent).not.toContain('420+')
+    expect(container.textContent).not.toContain('4.9/5')
+    expect(container.textContent).not.toContain('ICF Certified Coach')
+    expect(container.textContent).not.toContain('[NAMA PROFESIONAL]')
   })
 })

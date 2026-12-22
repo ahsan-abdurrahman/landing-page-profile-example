@@ -6,9 +6,9 @@ const footerNav = [
   { label: 'Layanan', href: '#layanan' },
   { label: 'Pendekatan', href: '#pendekatan' },
   { label: 'Konsultasi', href: '#kontak' },
-]
+] as const
 
-const socialPlaceholders = ['[INSTAGRAM]', '[LINKEDIN]', '[YOUTUBE]']
+const socialLinks = ['LinkedIn', 'Instagram', 'YouTube'] as const
 
 export function SiteFooter() {
   return (
@@ -21,9 +21,9 @@ export function SiteFooter() {
                 <MessageSquareQuote size={24} strokeWidth={2} />
               </span>
               <span className={styles.brandText}>
-                <span className={styles.brandName}>[NAMA PROFESIONAL]</span>
+                <span className={styles.brandName}>Raka Pratama</span>
                 <span className={styles.brandRole}>
-                  Speaker &amp; Leadership Coach
+                  Executive Speaking &amp; Leadership Coach
                 </span>
               </span>
             </a>
@@ -54,11 +54,11 @@ export function SiteFooter() {
               <dl className={styles.contactList}>
                 <div className={styles.contactItem}>
                   <dt className={styles.contactLabel}>Email</dt>
-                  <dd className={styles.contactValue}>[EMAIL KONTAK]</dd>
+                  <dd className={styles.contactValue}>halo@rakapratama.id</dd>
                 </div>
                 <div className={styles.contactItem}>
                   <dt className={styles.contactLabel}>WhatsApp</dt>
-                  <dd className={styles.contactValue}>[NOMOR WHATSAPP]</dd>
+                  <dd className={styles.contactValue}>+62 812-8490-2177</dd>
                 </div>
               </dl>
             </div>
@@ -67,16 +67,16 @@ export function SiteFooter() {
               <p className={styles.columnLabel}>Sosial</p>
               <ul
                 className={styles.socialList}
-                aria-label="Placeholder tautan sosial"
+                aria-label="Tautan media sosial"
               >
-                {socialPlaceholders.map((label) => (
+                {socialLinks.map((label) => (
                   <li key={label} className={styles.socialItem}>
                     {label}
                   </li>
                 ))}
               </ul>
               <p className={styles.socialNote}>
-                Placeholder tautan sosial. URL asli belum tersedia.
+                Jakarta, Indonesia • Sesi online &amp; tatap muka
               </p>
             </div>
           </div>
@@ -85,10 +85,10 @@ export function SiteFooter() {
         <div className={styles.bottom}>
           <div className={styles.legal}>
             <p className={styles.copyright}>
-              © 2026 [NAMA PROFESIONAL]. Hak cipta dilindungi.
+              © 2026 Raka Pratama. Hak cipta dilindungi.
             </p>
             <p className={styles.demoNote}>
-              Halaman demo. Ganti semua placeholder sebelum tayang.
+              Data profil dan testimoni menggunakan data dummy untuk pratinjau.
             </p>
           </div>
           <a className={styles.backToTop} href="#awal">
