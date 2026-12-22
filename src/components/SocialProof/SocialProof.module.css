@@ -35,6 +35,7 @@
 
 .lead {
   max-width: 48ch;
+  color: var(--color-text-muted-strong);
 }
 
 /* Main proof grid: photo left, testimonial card right on desktop. */
@@ -83,7 +84,7 @@
   margin-top: var(--space-2);
   padding-left: var(--space-2);
   border-left: 2px solid var(--color-accent);
-  color: var(--color-text-muted);
+  color: var(--color-text-muted-strong);
   font-size: 0.8125rem;
   line-height: 1.55;
 }

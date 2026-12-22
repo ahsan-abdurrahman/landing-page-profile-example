@@ -10,6 +10,8 @@
   --color-surface: #f5f7fa;
   --color-text: #172536;
   --color-text-muted: #64748b;
+  /* Same muted role, darkened to stay above 4.5:1 on surface and primary-light. */
+  --color-text-muted-strong: #475b73;
   --color-border: #dce3ea;
 
   /* Derived state colours kept inside the same blue family. */

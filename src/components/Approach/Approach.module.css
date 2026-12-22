@@ -1,6 +1,6 @@
 ﻿.section {
   --approach-rule: rgba(38, 62, 89, 0.14);
-  --approach-muted: #475b73;
+  --approach-muted: var(--color-text-muted-strong);
   position: relative;
   overflow: clip;
   padding-block: var(--section-space);
