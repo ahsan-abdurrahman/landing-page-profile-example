@@ -1,0 +1,16 @@
+:root {
+  /* Warm paper and ink give the portfolio an editorial, speaker-led character. */
+  --color-bg: #f5f0e7;
+  --color-surface: #fffdf8;
+  --color-border: #d8cebf;
+  --color-text: #25251f;
+  --color-text-muted: #57564f;
+
+  /* Terracotta is reserved for the primary action and key emphasis. */
+  --color-accent: #88382a;
+  --color-accent-hover: #6d2b21;
+
+  /* A readable serif headline contrasts with neutral system sans-serif body text. */
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+}
