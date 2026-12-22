@@ -1,34 +1,29 @@
-import { Benefits } from './components/Benefits'
+import { About } from './components/About'
+import { Approach } from './components/Approach'
+import { Audience } from './components/Audience'
 import { FinalCTA } from './components/FinalCTA'
 import { Hero } from './components/Hero'
-import { ProblemSolution } from './components/ProblemSolution'
+import { SiteFooter } from './components/SiteFooter'
+import { SiteHeader } from './components/SiteHeader'
+import { SocialProof } from './components/SocialProof'
 import styles from './LandingPage.module.css'
 
 export function LandingPage() {
   return (
-    <div className={styles.page}>
-      <p className={styles.demoNotice}>
-        Contoh portofolio. Ganti informasi bertanda kurung dan contoh layanan dengan data asli sebelum tayang.
-      </p>
-      <header className={styles.header}>
-        <a className={styles.brand} href="#awal" aria-label="Kembali ke awal halaman">
-          [Nama Pembicara]
-        </a>
-        <nav className={styles.navigation} aria-label="Navigasi utama">
-          <a href="#pendekatan">Pendekatan</a>
-          <a href="#kontak">Kontak</a>
-        </nav>
-      </header>
-      <main id="awal">
+    <div className={styles.page} id="awal">
+      <a className="skip-link" href="#konten">
+        Lewati ke konten utama
+      </a>
+      <SiteHeader />
+      <main id="konten" tabIndex={-1}>
         <Hero />
-        <ProblemSolution />
-        <Benefits />
+        <Audience />
+        <Approach />
+        <About />
+        <SocialProof />
         <FinalCTA />
       </main>
-      <footer className={styles.footer}>
-        <span>[Nama Pembicara]</span>
-        <a href="#awal">Kembali ke atas</a>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

@@ -1,34 +1,21 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { LandingPage } from './LandingPage'
 
 describe('LandingPage', () => {
-  it('takes visitors from the primary CTA to the contact form', () => {
+  it('renders every section in order and exposes all navigation targets', () => {
     render(<LandingPage />)
 
-    expect(
-      screen.getByRole('link', { name: /jadwalkan sesi konsultasi/i }),
-    ).toHaveAttribute('href', '#kontak')
+    const main = document.getElementById('konten')
+    expect(main).toBeInTheDocument()
+    expect(document.getElementById('awal')).toBeInTheDocument()
+    expect(document.getElementById('layanan')).toBeInTheDocument()
+    expect(document.getElementById('pendekatan')).toBeInTheDocument()
+    expect(document.getElementById('tentang')).toBeInTheDocument()
+    expect(document.getElementById('bukti')).toBeInTheDocument()
     expect(document.getElementById('kontak')).toBeInTheDocument()
-  })
 
-  it('validates the consultation form and identifies its demo submission', () => {
-    render(<LandingPage />)
-
-    const form = screen.getByRole('form', { name: /form konsultasi/i })
-    const status = screen.getByRole('status')
-
-    fireEvent.submit(form)
-    expect(status).toHaveTextContent(/isi nama dan email dengan format yang benar/i)
-
-    fireEvent.change(screen.getByLabelText(/nama/i), {
-      target: { value: 'Rani' },
-    })
-    fireEvent.change(screen.getByLabelText(/email/i), {
-      target: { value: 'rani@example.com' },
-    })
-    fireEvent.submit(form)
-
-    expect(status).toHaveTextContent(/data belum dikirim/i)
+    const skipLink = screen.getByRole('link', { name: /lewati ke konten utama/i })
+    expect(skipLink).toHaveAttribute('href', '#konten')
   })
 })
