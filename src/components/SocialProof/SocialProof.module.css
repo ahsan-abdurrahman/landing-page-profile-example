@@ -1,2 +1,253 @@
-﻿.root { position: relative; }
+﻿.root {
+  position: relative;
+  padding-block: var(--section-space);
+  background: var(--color-surface);
+}
 
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+/* Header: heading left, honest lead right on desktop. */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.title {
+  max-width: 22ch;
+}
+
+.titleAccent {
+  color: var(--color-primary);
+}
+
+.lead {
+  max-width: 48ch;
+}
+
+/* Main proof grid: photo left, testimonial card right on desktop. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  min-width: 0;
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.photoFrame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.photoFrame::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+}
+
+.photoImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.caption {
+  max-width: 52ch;
+  margin-top: var(--space-2);
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+/* Right column: testimonial card plus logo placeholders. */
+.proof {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.quoteIcon {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.quote {
+  min-width: 0;
+  max-width: 100%;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.quote p {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+
+.attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.clientName {
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.clientRole {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.logos {
+  min-width: 0;
+}
+
+.logosTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.logosTitle::after {
+  flex: 1 1 24px;
+  height: 1px;
+  background: var(--color-border);
+  content: '';
+}
+
+.logoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.logoBox {
+  display: grid;
+  min-width: 0;
+  min-height: 72px;
+  place-items: center;
+  padding: var(--space-1) 4px;
+  border: 1px dashed var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-primary-dark);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Tablet: keep one column, widen the photo so it reads as a band. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-4);
+    align-items: end;
+  }
+
+  .photoFrame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .testimonial {
+    padding: var(--space-4);
+  }
+}
+
+/* Desktop: asymmetric two-column proof layout. */
+@media (min-width: 1024px) {
+  .header {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-6);
+    align-items: end;
+  }
+
+  .lead {
+    justify-self: end;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-6);
+  }
+
+  .testimonial {
+    padding: var(--space-4);
+  }
+
+  .quote p {
+    line-height: 1.2;
+  }
+}
