@@ -30,3 +30,4 @@ decisions.tsv
 screenshots/
 
 .worktrees/
+.tmp/
