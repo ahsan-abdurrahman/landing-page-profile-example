@@ -19,27 +19,14 @@
   min-width: 0;
 }
 
+.title {
+  max-width: 24ch;
+}
+
 .lead {
   max-width: 48ch;
   margin-top: var(--space-3);
   color: var(--approach-muted);
-}
-
-.note {
-  display: flex;
-  max-width: 52ch;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: var(--space-3);
-  color: var(--approach-muted);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-.noteIcon {
-  flex: none;
-  margin-top: 3px;
-  color: var(--color-primary);
 }
 
 .actions {
@@ -122,7 +109,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 1.1vw + 1.25rem, 1.75rem);
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
   line-height: 1.1;
 }
 
@@ -155,7 +142,7 @@
   justify-content: center;
   border: 1px solid var(--approach-rule);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--color-bg);
   color: var(--color-primary);
 }
 
@@ -165,15 +152,6 @@
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.6;
-}
-
-.stageDetail {
-  margin-top: 12px;
-  padding-left: 16px;
-  border-left: 2px solid var(--color-accent);
-  color: var(--approach-muted);
-  font-size: 0.9375rem;
-  line-height: 1.65;
 }
 
 @media (min-width: 480px) {
@@ -188,9 +166,6 @@
     padding-block: 32px;
   }
 
-  .stageDetail {
-    font-size: 1rem;
-  }
 }
 
 @media (min-width: 1024px) {

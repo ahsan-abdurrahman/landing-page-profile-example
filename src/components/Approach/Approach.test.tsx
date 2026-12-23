@@ -10,7 +10,7 @@ describe('Approach', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'Dirancang untuk Jadwal Padat dan Situasi Berisiko Tinggi.',
+        name: 'Dirancang untuk Jadwal Padat dan Situasi Berisiko Tinggi',
       }),
     ).toBeInTheDocument()
     expect(
@@ -20,7 +20,7 @@ describe('Approach', () => {
     ).toBeInTheDocument()
   })
 
-  it('lists the three coaching stages in order with Indonesian subtitles and details', () => {
+  it('lists the three coaching stages in order with Indonesian subtitles', () => {
     render(<Approach />)
 
     const stages = screen.getAllByRole('listitem')
@@ -32,24 +32,18 @@ describe('Approach', () => {
         subtitle: 'Minggu 1',
         description:
           'Membedah rekaman presentasi asli Anda untuk menemukan titik blind-spot suara, tempo, dan struktur pesan.',
-        detail:
-          'Berbeda dari kursus umum yang hanya memberi teori, Anda langsung menerima peta kekuatan dan 3 perbaikan prioritas.',
       },
       {
         title: 'Simulasi Kasus Nyata',
         subtitle: 'Minggu 2–6',
         description:
           'Latihan 1:1 langsung menggunakan materi rapat direksi, keynote, atau pitching yang benar-benar akan Anda hadapi.',
-        detail:
-          'Setiap sesi mencakup simulasi tanya-jawab sulit, penajaman alur argumen, dan kontrol bahasa tubuh yang terasa alami.',
       },
       {
         title: 'Eksekusi & Evaluasi',
         subtitle: 'Minggu 7–8',
         description:
           'Review langsung pasca-presentasi nyata untuk mengunci kebiasaan baru di bawah tekanan.',
-        detail:
-          'Anda mendapatkan panduan ringkas yang bisa dipakai ulang setiap kali menghadapi panggung atau keputusan besar berikutnya.',
       },
     ]
 
@@ -61,18 +55,16 @@ describe('Approach', () => {
       ).toBeInTheDocument()
       expect(within(stage).getByText(expected.subtitle)).toBeInTheDocument()
       expect(within(stage).getByText(expected.description)).toBeInTheDocument()
-      expect(within(stage).getByText(expected.detail)).toBeInTheDocument()
+      expect(stage.querySelectorAll('p')).toHaveLength(1)
     })
   })
 
-  it('shows the confirmation note and points the CTA to the contact section', () => {
+  it('points the CTA to the contact section', () => {
     render(<Approach />)
 
     expect(
-      screen.getByText(
-        'Tersedia dalam format 1:1 Privat (Online/Jakarta) dan In-House Executive Workshop. Kami menjaga kerahasiaan seluruh materi klien.',
-      ),
-    ).toBeInTheDocument()
+      screen.queryByText(/Tersedia dalam format 1:1 Privat/i),
+    ).not.toBeInTheDocument()
 
     const cta = screen.getByRole('link', {
       name: /pesan sesi diagnosa gratis/i,

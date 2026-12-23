@@ -1,0 +1,76 @@
+.section {
+  position: relative;
+  padding-block: var(--section-space);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5vw, 64px);
+  min-width: 0;
+}
+
+.title {
+  max-width: 24ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.titleAccent {
+  color: var(--color-primary);
+}
+
+.logoGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 4vw, 48px) clamp(32px, 5vw, 72px);
+  min-width: 0;
+}
+
+.logoItem {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 4px;
+}
+
+.logoImage {
+  width: auto;
+  max-width: 100%;
+  height: clamp(28px, 2.4vw, 36px);
+  object-fit: contain;
+  filter: grayscale(1) opacity(0.55);
+  transition:
+    filter 450ms ease,
+    opacity 450ms ease,
+    transform 450ms ease;
+}
+
+.logoItemMark .logoImage {
+  height: clamp(44px, 3.4vw, 52px);
+}
+
+@media (hover: hover) {
+  .logoItem:hover .logoImage {
+    filter: grayscale(0) opacity(1);
+    transform: translateY(-2px);
+  }
+}
+
+.logoItem:active .logoImage {
+  filter: grayscale(0) opacity(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoItem:hover .logoImage,
+  .logoItem:active .logoImage {
+    transform: none;
+  }
+}

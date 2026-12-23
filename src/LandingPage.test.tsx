@@ -10,7 +10,7 @@ describe('LandingPage integration', () => {
     const ctaLabels = [
       'Konsultasi',
       'Pesan Sesi Diagnosa Gratis',
-      'Diskusikan kebutuhan Anda',
+      'Ceritakan tantangan komunikasi Anda',
     ]
 
     for (const label of ctaLabels) {
@@ -25,7 +25,7 @@ describe('LandingPage integration', () => {
   it('exposes every navigation anchor target', () => {
     render(<LandingPage />)
 
-    for (const id of ['awal', 'konten', 'tentang', 'layanan', 'pendekatan', 'kontak', 'bukti']) {
+    for (const id of ['awal', 'konten', 'tentang', 'layanan', 'pendekatan', 'klien', 'kontak', 'bukti', 'faq']) {
       expect(document.getElementById(id)).not.toBeNull()
     }
 
@@ -46,40 +46,52 @@ describe('LandingPage integration', () => {
     )
 
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Isi nama dan email dengan format yang benar.',
+      'Lengkapi bagian yang wajib diisi terlebih dahulu. Kolom bertanda * harus diisi.',
     )
   })
 
-  it('shows a preview status without claiming the data was sent', async () => {
+  it('shows a preview success view without claiming the data was sent', async () => {
     const user = userEvent.setup()
     render(<LandingPage />)
 
     await user.type(screen.getByLabelText(/nama/i), 'Budi Santoso')
     await user.type(screen.getByLabelText(/email/i), 'budi@contoh.id')
     await user.click(
+      screen.getByRole('combobox', { name: /kebutuhan konsultasi/i }),
+    )
+    await user.click(screen.getByRole('option', { name: 'Public Speaking' }))
+    await user.click(
       screen.getByRole('button', { name: /pesan sesi diagnosa gratis/i }),
     )
 
-    const status = screen.getByRole('status')
-    expect(status).toHaveTextContent('Permintaan Anda siap diproses')
-    expect(status.textContent).not.toContain('berhasil terkirim')
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Terima kasih, Budi!' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('Mode pratinjau: data belum terkirim'),
+    ).toBeInTheDocument()
+    expect(document.body.textContent).not.toContain('berhasil terkirim')
     expect(
       screen.getAllByText(/halo@rakapratama\.id/i).length,
     ).toBeGreaterThan(0)
   })
 
-  it('renders honest placeholder profile and social proof copy', () => {
+  it('renders sample profile and social proof copy', () => {
     render(<LandingPage />)
 
+    expect(screen.getByText('Andini Maharani')).toBeInTheDocument()
     expect(
-      screen.getByText('[PLACEHOLDER: TESTIMONIAL KLIEN]'),
+      screen.getByText('Direktur Operasional, Arunika Logistik'),
     ).toBeInTheDocument()
-    expect(screen.getByText('[NAMA KLIEN]')).toBeInTheDocument()
-    expect(screen.getByText('[JABATAN, PERUSAHAAN]')).toBeInTheDocument()
-    expect(screen.getByText('[LOGO KLIEN 1]')).toBeInTheDocument()
-    expect(screen.getByText('[LOGO KLIEN 2]')).toBeInTheDocument()
-    expect(screen.getByText('[LOGO KLIEN 3]')).toBeInTheDocument()
-    expect(screen.getByText('[PENGALAMAN]')).toBeInTheDocument()
+    expect(
+      screen.getByRole('img', { name: 'Logo klien Arunika' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('img', { name: 'Logo klien Bumantara' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('img', { name: 'Logo klien Cakrawala' }),
+    ).toBeInTheDocument()
     expect(screen.getAllByText(/Raka Pratama/).length).toBeGreaterThan(0)
   })
 

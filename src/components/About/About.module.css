@@ -23,6 +23,10 @@
   min-width: 0;
 }
 
+.title {
+  max-width: 22ch;
+}
+
 .titleAccent {
   color: var(--color-primary);
 }
@@ -33,34 +37,6 @@
   color: var(--color-text-muted);
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
   line-height: 1.75;
-}
-
-.philosophy {
-  max-width: 52ch;
-  margin-top: 32px;
-  padding-left: clamp(20px, 2.2vw, 28px);
-  border-left: 3px solid var(--color-primary);
-}
-
-.philosophyLabel {
-  margin-bottom: 8px;
-  color: var(--color-primary);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.philosophyText {
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.5rem);
-  font-weight: 500;
-  letter-spacing: 0.005em;
-  line-height: 1.38;
-  text-wrap: pretty;
 }
 
 .facts {
@@ -94,8 +70,16 @@
   margin: 8px 0 0;
   color: var(--color-text);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.factDetail {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
   overflow-wrap: break-word;
 }
 
@@ -203,33 +187,12 @@
   z-index: 0;
 }
 
-.panelTop {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  z-index: 2;
-}
-
-.panelIcon {
-  display: inline-flex;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--color-on-dark);
-}
-
 .panelCaption {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-top: auto;
   z-index: 2;
 }
 

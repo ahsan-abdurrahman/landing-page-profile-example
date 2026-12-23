@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { SocialProof } from './SocialProof'
 
@@ -12,50 +13,54 @@ describe('SocialProof', () => {
 
     const heading = screen.getByRole('heading', {
       level: 2,
-      name: /Kepercayaan Tumbuh dari Bukti, Bukan Sekadar Klaim\./,
+      name: /Kepercayaan Tumbuh dari Bukti, Bukan Sekadar Klaim$/ ,
     })
     expect(heading).toBeInTheDocument()
   })
 
-  it('shows the testimonial placeholder card with marked client fields', () => {
+  it('shows the testimonial card with client details', () => {
     render(<SocialProof />)
 
     const card = screen.getByRole('figure', {
-      name: 'Placeholder testimoni klien',
+      name: 'Testimoni klien',
     })
 
     expect(
-      within(card).getByText('[PLACEHOLDER: TESTIMONIAL KLIEN]'),
+      within(card).getByText(/sebelum coaching, presentasi saya ke direksi/i),
     ).toBeInTheDocument()
-    expect(within(card).getByText('[NAMA KLIEN]')).toBeInTheDocument()
+    expect(within(card).getByText('Andini Maharani')).toBeInTheDocument()
     expect(
-      within(card).getByText('[JABATAN, PERUSAHAAN]'),
+      within(card).getByText('Direktur Operasional, Arunika Logistik'),
     ).toBeInTheDocument()
-
-    expect(card.textContent).not.toContain('Dimas Santoso')
-    expect(card.textContent).not.toContain('Nusantara Pay')
   })
 
-  it('lists three placeholder client logos under the client heading', () => {
+  it('shows a short info sheet over the workshop photo and closes it', async () => {
+    const user = userEvent.setup()
     render(<SocialProof />)
 
+    const trigger = screen.getByRole('button', {
+      name: 'Lihat info tentang foto',
+    })
+    await user.click(trigger)
+
+    const dialog = screen.getByRole('dialog', { name: 'Tentang foto ini' })
     expect(
-      screen.getByRole('heading', {
-        level: 3,
-        name: 'Klien yang telah bekerja sama',
-      }),
+      within(dialog).getByText(/ilustrasi stok dari Pexels/i),
+    ).toBeInTheDocument()
+    expect(within(dialog).queryByRole('searchbox')).not.toBeInTheDocument()
+
+    await user.click(
+      within(dialog).getByRole('button', { name: 'Tutup info foto' }),
+    )
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    await user.click(trigger)
+    expect(
+      screen.getByRole('dialog', { name: 'Tentang foto ini' }),
     ).toBeInTheDocument()
 
-    const logoList = screen.getByRole('list', {
-      name: /logo klien/i,
-    })
-    const items = within(logoList).getAllByRole('listitem')
-    expect(items).toHaveLength(3)
-    expect(items.map((item) => item.textContent)).toEqual([
-      '[LOGO KLIEN 1]',
-      '[LOGO KLIEN 2]',
-      '[LOGO KLIEN 3]',
-    ])
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('renders the workshop photo with caption and lazy loading', () => {

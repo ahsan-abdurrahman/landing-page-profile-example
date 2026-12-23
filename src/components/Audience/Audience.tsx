@@ -41,6 +41,7 @@ export function Audience() {
     <section
       id="layanan"
       className={styles.section}
+      data-reveal-scope
       aria-labelledby="audience-title"
     >
       <div className="container">
@@ -48,17 +49,18 @@ export function Audience() {
           <h2
             id="audience-title"
             className={`section-title ${styles.title}`}
+            data-reveal
           >
             Komunikasi yang Baik{' '}
             <span className={styles.titleAccent}>
-              Bukan Sekadar Berbicara.
+              Bukan Sekadar Berbicara
             </span>
           </h2>
         </header>
 
         <ol className={styles.grid}>
           {NEEDS.map(({ number, icon: Icon, title, description, focus }) => (
-            <li key={number} className={styles.card}>
+            <li key={number} className={styles.card} data-reveal>
               <div className={styles.cardTop}>
                 <span className={styles.iconBox}>
                   <Icon size={24} strokeWidth={1.75} aria-hidden="true" />

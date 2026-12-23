@@ -48,15 +48,8 @@
 }
 
 .title {
+  max-width: 24ch;
   color: var(--color-on-dark);
-}
-
-.lead {
-  max-width: 48ch;
-  margin-top: var(--space-3);
-  color: var(--color-on-dark-muted);
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  line-height: 1.7;
 }
 
 .steps {
@@ -74,7 +67,7 @@
 }
 
 .stepNumber {
-  color: var(--color-primary-light);
+  color: var(--color-accent);
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;
@@ -85,75 +78,6 @@
 .stepText {
   color: var(--color-on-dark);
   font-size: 1rem;
-  line-height: 1.6;
-}
-
-.contact {
-  margin-top: var(--space-4);
-}
-
-.contactLabel {
-  margin-bottom: 16px;
-  color: var(--color-on-dark-muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.contactList {
-  display: grid;
-  gap: 12px;
-}
-
-.contactItem {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 12px;
-}
-
-.contactIcon {
-  display: inline-flex;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-sm);
-  color: var(--color-primary-light);
-}
-
-.contactText {
-  display: flex;
-  min-width: 0;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-}
-
-.contactKind {
-  color: var(--color-on-dark-muted);
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.contactValue {
-  color: var(--color-on-dark);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.contactNote {
-  max-width: 44ch;
-  margin-top: 12px;
-  color: var(--color-on-dark-muted);
-  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -220,9 +144,10 @@
 }
 
 .requirement {
-  color: var(--color-text-muted);
-  font-size: 13px;
-  font-weight: 500;
+  color: var(--color-danger);
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .control {
@@ -270,8 +195,8 @@
 
 .select {
   padding-right: 44px;
-  appearance: none;
   cursor: pointer;
+  text-align: left;
 }
 
 .selectIcon {
@@ -281,6 +206,68 @@
   color: var(--color-text-muted);
   pointer-events: none;
   transform: translateY(-50%);
+  transition: transform var(--transition-base);
+}
+
+.selectIconOpen {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.listbox {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  max-height: 260px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-md);
+  list-style: none;
+  animation: listboxIn 140ms ease-out;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.optionActive {
+  background: var(--color-primary-light);
+}
+
+.optionSelected {
+  color: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+@keyframes listboxIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listbox {
+    animation: none;
+  }
+
+  .selectIcon {
+    transition: none;
+  }
 }
 
 .textarea {
@@ -345,17 +332,328 @@
   color: var(--color-danger);
 }
 
-.statusInfo {
-  border: 1px solid rgba(31, 107, 74, 0.24);
+.success {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.successStage {
+  position: relative;
+  display: grid;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 10px;
+  place-items: center;
+}
+
+.successBadge {
+  position: relative;
+  display: grid;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 24%,
+    #ffffff 0%,
+    var(--color-primary-light) 62%,
+    #d5e4f3 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(66, 94, 130, 0.14),
+    0 20px 36px -18px rgba(38, 62, 89, 0.55);
+  place-items: center;
+  animation: badgePop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.successRing {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: ringOut 1100ms ease-out 180ms both;
+}
+
+.successRing + .successRing {
+  animation-delay: 380ms;
+}
+
+.confetti {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot);
+  opacity: 0;
+  pointer-events: none;
+  animation: confettiOut 900ms ease-out var(--delay) both;
+}
+
+.confetti:nth-child(odd) {
+  width: 5px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.successCheck {
+  width: 44px;
+  height: 44px;
+}
+
+.checkCircle {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: var(--color-primary-fill);
+  stroke-dasharray: 158;
+  stroke-dashoffset: 158;
+  stroke-width: 3;
+  animation: checkDraw 560ms ease-out 140ms forwards;
+}
+
+.checkPath {
+  stroke: var(--color-primary-fill);
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+  animation: checkDraw 380ms ease-out 520ms forwards;
+}
+
+.successChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
   background: var(--color-success-bg);
   color: var(--color-success);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  animation: successIn 420ms ease-out 260ms both;
+}
+
+.successChip::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.successTitle {
+  margin-top: 14px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.125rem);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.1;
+  animation: successIn 460ms ease-out 320ms both;
+}
+
+.successTitle:focus {
+  outline: none;
+}
+
+.successLead {
+  max-width: 40ch;
+  margin-top: 10px;
+  color: var(--color-text-muted-strong);
+  font-size: 15px;
+  line-height: 1.65;
+  animation: successIn 460ms ease-out 380ms both;
+}
+
+.successTopic {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  animation: successIn 460ms ease-out 440ms both;
+}
+
+.successTopicLabel {
+  color: var(--color-text-muted-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.successTopicValue {
+  color: var(--color-accent-strong);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.successSteps {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  margin-top: 24px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: left;
+  animation: successIn 480ms ease-out 500ms both;
+}
+
+.successStep {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted-strong);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.successStepIndex {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.successStepDone {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.successStepDone .successStepIndex {
+  color: var(--color-success);
+}
+
+.successStepMark {
+  color: var(--color-success);
+}
+
+.successStepNow {
+  background: var(--color-bg);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.successStepNow .successStepIndex {
+  color: var(--color-primary);
+}
+
+.successNote {
+  width: 100%;
+  margin-top: 20px;
+  text-align: left;
+  animation: successIn 480ms ease-out 560ms both;
+}
+
+.successActions {
+  display: grid;
+  width: 100%;
+  max-width: 320px;
+  gap: 10px;
+  margin-top: 24px;
+  animation: successIn 480ms ease-out 620ms both;
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ringOut {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes confettiOut {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.3);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(140deg) scale(1);
+  }
+}
+
+@keyframes checkDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes successIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .successBadge,
+  .successChip,
+  .successTitle,
+  .successLead,
+  .successTopic,
+  .successSteps,
+  .successNote,
+  .successActions,
+  .checkCircle,
+  .checkPath {
+    animation: none;
+  }
+
+  .checkCircle,
+  .checkPath {
+    stroke-dashoffset: 0;
+  }
+
+  .successRing,
+  .confetti {
+    display: none;
+  }
 }
 
 .infoPanel {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin-top: 12px;
   padding: 16px;
   border: 1px solid rgba(38, 62, 89, 0.18);
   border-radius: var(--radius-md);
@@ -366,7 +664,7 @@
 .infoPanelIcon {
   flex: none;
   margin-top: 2px;
-  color: var(--color-primary-dark);
+  color: var(--color-accent-strong);
 }
 
 .infoPanelBody {
@@ -376,7 +674,7 @@
 }
 
 .infoPanelTitle {
-  color: var(--color-primary-dark);
+  color: var(--color-accent-strong);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
@@ -414,10 +712,6 @@
 
 @media (max-width: 767px) {
   .steps {
-    margin-top: var(--space-3);
-  }
-
-  .contact {
     margin-top: var(--space-3);
   }
 

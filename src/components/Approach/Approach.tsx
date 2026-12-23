@@ -1,4 +1,4 @@
-﻿import { Compass, Info, Layers, RefreshCw } from 'lucide-react'
+﻿import { Compass, Layers, RefreshCw } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { ButtonLink } from '../ui/Button'
 import styles from './Approach.module.css'
@@ -8,7 +8,6 @@ type Stage = {
   title: string
   subtitle: string
   description: string
-  detail: string
   icon: LucideIcon
 }
 
@@ -19,8 +18,6 @@ const STAGES: Stage[] = [
     subtitle: 'Minggu 1',
     description:
       'Membedah rekaman presentasi asli Anda untuk menemukan titik blind-spot suara, tempo, dan struktur pesan.',
-    detail:
-      'Berbeda dari kursus umum yang hanya memberi teori, Anda langsung menerima peta kekuatan dan 3 perbaikan prioritas.',
     icon: Compass,
   },
   {
@@ -29,8 +26,6 @@ const STAGES: Stage[] = [
     subtitle: 'Minggu 2–6',
     description:
       'Latihan 1:1 langsung menggunakan materi rapat direksi, keynote, atau pitching yang benar-benar akan Anda hadapi.',
-    detail:
-      'Setiap sesi mencakup simulasi tanya-jawab sulit, penajaman alur argumen, dan kontrol bahasa tubuh yang terasa alami.',
     icon: Layers,
   },
   {
@@ -39,8 +34,6 @@ const STAGES: Stage[] = [
     subtitle: 'Minggu 7–8',
     description:
       'Review langsung pasca-presentasi nyata untuk mengunci kebiasaan baru di bawah tekanan.',
-    detail:
-      'Anda mendapatkan panduan ringkas yang bisa dipakai ulang setiap kali menghadapi panggung atau keputusan besar berikutnya.',
     icon: RefreshCw,
   },
 ] as const
@@ -50,31 +43,24 @@ export function Approach() {
     <section
       id="pendekatan"
       className={styles.section}
+      data-reveal-scope
       aria-labelledby="pendekatan-title"
     >
       <div className={`container ${styles.inner}`}>
         <div className={styles.intro}>
-          <h2 id="pendekatan-title" className={`section-title ${styles.title}`}>
-            Dirancang untuk Jadwal Padat dan Situasi Berisiko Tinggi.
+          <h2
+            id="pendekatan-title"
+            className={`section-title ${styles.title}`}
+            data-reveal
+          >
+            Dirancang untuk Jadwal Padat dan Situasi Berisiko Tinggi
           </h2>
-          <p className={`section-lead ${styles.lead}`}>
+          <p className={`section-lead ${styles.lead}`} data-reveal>
             Setiap sesi dibangun dari materi nyata yang sedang Anda kerjakan,
             bukan ceramah satu arah, agar hasilnya langsung terasa di rapat
             berikutnya.
           </p>
-          <p className={styles.note}>
-            <Info
-              className={styles.noteIcon}
-              size={18}
-              strokeWidth={2}
-              aria-hidden="true"
-            />
-            <span>
-              Tersedia dalam format 1:1 Privat (Online/Jakarta) dan In-House
-              Executive Workshop. Kami menjaga kerahasiaan seluruh materi klien.
-            </span>
-          </p>
-          <div className={styles.actions}>
+          <div className={styles.actions} data-reveal>
             <ButtonLink href="#kontak" variant="primary" withArrow>
               Pesan Sesi Diagnosa Gratis
             </ButtonLink>
@@ -86,7 +72,7 @@ export function Approach() {
             const Icon = stage.icon
 
             return (
-              <li key={stage.title} className={styles.stage}>
+              <li key={stage.title} className={styles.stage} data-reveal>
                 <span className={styles.number} aria-hidden="true">
                   {stage.number}
                 </span>
@@ -103,7 +89,6 @@ export function Approach() {
                     </span>
                   </div>
                   <p className={styles.stageDescription}>{stage.description}</p>
-                  <p className={styles.stageDetail}>{stage.detail}</p>
                 </div>
               </li>
             )

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { About } from './About'
 
 describe('About', () => {
-  it('renders the section heading, placeholder panel, and biography placeholder', () => {
+  it('renders the section heading, profile panel, and biography', () => {
     render(<About />)
 
     const region = screen.getByRole('region', {
@@ -23,31 +23,25 @@ describe('About', () => {
       screen.getByText(/executive speaking & leadership coach, jakarta/i),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(
-        '[BIOGRAFI: Tulis 2-3 kalimat tentang latar belakang, keahlian, dan alasan Anda mendampingi pemimpin serta profesional.]',
-      ),
+      screen.getByText(/raka pratama adalah executive speaking coach/i),
     ).toBeInTheDocument()
   })
 
-  it('renders the coaching philosophy and honest profile facts', () => {
+  it('renders concrete profile facts', () => {
     render(<About />)
 
-    expect(
-      screen.getByText(
-        /komunikasi yang dipercaya lahir dari gagasan yang jernih, latihan yang terarah, dan keberanian untuk tampil apa adanya\./i,
-      ),
-    ).toBeInTheDocument()
-
     expect(screen.getByText('Pengalaman')).toBeInTheDocument()
-    expect(screen.getByText('[PENGALAMAN]')).toBeInTheDocument()
+    expect(screen.getByText('12 tahun')).toBeInTheDocument()
+    expect(screen.getByText('180+ klien eksekutif')).toBeInTheDocument()
 
     expect(screen.getByText('Kredensial')).toBeInTheDocument()
-    expect(screen.getByText('[SERTIFIKASI / PENDIDIKAN]')).toBeInTheDocument()
+    expect(screen.getByText('ICF PCC')).toBeInTheDocument()
+    expect(screen.getByText('MBA, Universitas Indonesia')).toBeInTheDocument()
 
     expect(screen.getByText('Fokus')).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Public speaking, leadership influence, business communication',
+        'Public Speaking, Leadership, Business Communication',
       ),
     ).toBeInTheDocument()
   })
@@ -56,7 +50,7 @@ describe('About', () => {
     render(<About />)
 
     const cta = screen.getByRole('link', {
-      name: /diskusikan kebutuhan anda/i,
+      name: /ceritakan tantangan komunikasi anda/i,
     })
     expect(cta).toHaveAttribute('href', '#kontak')
   })

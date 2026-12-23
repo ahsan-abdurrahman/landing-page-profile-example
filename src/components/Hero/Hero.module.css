@@ -1,4 +1,4 @@
-﻿.root {
+.root {
   position: relative;
   overflow: clip;
   background: var(--color-surface);
@@ -14,6 +14,7 @@
     transparent 1px 26px
   );
   pointer-events: none;
+  will-change: transform;
 }
 
 .ringsCorner {
@@ -22,7 +23,6 @@
   width: 420px;
   height: 420px;
   opacity: 0.5;
-  animation: drift 22s ease-in-out infinite alternate;
 }
 
 .ringsMedia {
@@ -31,7 +31,6 @@
   width: min(720px, 78vw);
   aspect-ratio: 1;
   opacity: 0.6;
-  animation: drift 26s ease-in-out infinite alternate-reverse;
 }
 
 .inner {
@@ -40,47 +39,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(40px, 7vw, 72px);
-  padding-top: calc(72px + 40px);
+  padding-top: 48px;
   padding-bottom: var(--section-space);
 }
 
 .copy {
   min-width: 0;
   max-width: 640px;
-}
-
-.root[data-reveal='pending'] .revealItem {
-  opacity: 0;
-}
-
-.root[data-reveal='active'] .revealItem {
-  animation: heroIn 720ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-
-.root[data-reveal='active'] .titleLine:nth-of-type(1) {
-  animation-delay: 120ms;
-}
-
-.root[data-reveal='active'] .titleLine:nth-of-type(2) {
-  animation-delay: 200ms;
-}
-
-.root[data-reveal='active'] .lead {
-  animation-delay: 300ms;
-}
-
-.root[data-reveal='active'] .actions {
-  animation-delay: 380ms;
-}
-
-.root[data-reveal='active'] .meta {
-  animation-delay: 460ms;
-}
-
-.root[data-reveal='active'] .media {
-  animation-name: heroMediaIn;
-  animation-duration: 820ms;
-  animation-delay: 60ms;
+  will-change: transform, opacity;
 }
 
 .title {
@@ -93,8 +59,16 @@
   line-height: 1;
 }
 
+.titleMask {
+  display: block;
+  overflow: hidden;
+  margin-bottom: -0.12em;
+  padding-bottom: 0.12em;
+}
+
 .titleLine {
   display: block;
+  will-change: transform;
 }
 
 .accent {
@@ -118,41 +92,15 @@
   margin-top: 32px;
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(38, 62, 89, 0.12);
-  color: var(--color-text-muted-strong);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.metaItem {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.metaItem + .metaItem::before {
-  width: 3px;
-  height: 3px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--color-accent);
-  content: '';
-}
-
 .media {
   min-width: 0;
   max-width: 460px;
+  will-change: transform, opacity;
 }
 
 .figure {
   margin: 0;
+  will-change: transform;
 }
 
 .frame {
@@ -186,42 +134,6 @@
   line-height: 1.6;
 }
 
-@keyframes heroIn {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-    filter: blur(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes heroMediaIn {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.985);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  to {
-    transform: translate3d(16px, 12px, 0) scale(1.03);
-  }
-}
-
 @media (min-width: 768px) {
   .media {
     max-width: 480px;
@@ -233,7 +145,7 @@
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
     align-items: center;
     gap: clamp(40px, 5vw, 80px);
-    padding-top: calc(var(--header-height) + 64px);
+    padding-top: 64px;
   }
 
   .media {
@@ -248,18 +160,5 @@
     bottom: -120px;
     width: 440px;
     opacity: 0.4;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .root[data-reveal='pending'] .revealItem,
-  .root[data-reveal='active'] .revealItem {
-    opacity: 1;
-    animation: none;
-  }
-
-  .ringsCorner,
-  .ringsMedia {
-    animation: none;
   }
 }

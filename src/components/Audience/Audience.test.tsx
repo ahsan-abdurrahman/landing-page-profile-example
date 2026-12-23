@@ -10,12 +10,12 @@ describe('Audience', () => {
     expect(section).toBeInTheDocument()
     expect(section?.tagName).toBe('SECTION')
     expect(section).toHaveAccessibleName(
-      /komunikasi yang baik bukan sekadar berbicara\./i,
+      /komunikasi yang baik bukan sekadar berbicara$/i,
     )
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /komunikasi yang baik bukan sekadar berbicara\./i,
+        name: /komunikasi yang baik bukan sekadar berbicara$/i,
       }),
     ).toBeInTheDocument()
   })

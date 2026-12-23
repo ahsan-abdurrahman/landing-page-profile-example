@@ -83,17 +83,13 @@ ol {
 }
 
 ::selection {
-  background: var(--color-primary);
+  background: var(--color-primary-fill);
   color: #ffffff;
 }
 
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
-}
-
-[id] {
-  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 .container {
